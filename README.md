@@ -132,8 +132,6 @@ pems-project/
 │
 ├── data/
 │
-├── fonts/
-│
 ├── lib/
 │
 ├── pages/
@@ -166,7 +164,7 @@ The system uses Nodemailer to send generated exit certificates to employees thro
 
 ## 🗄️ Database Design
 
-### Entity-Relationship Diagram
+### Entities
 
 The PEMS database consists of three key entities:
 
@@ -176,7 +174,23 @@ The PEMS database consists of three key entities:
 
 One user can create multiple requests, and each request can have multiple approval records linked to different roles. This relational structure supports data consistency and referential integrity.
 
-![PEMS ER Diagram](./PEMS_ER_Diagram_page.png)
+The full schema is in [`database.sql`](./database.sql).
+## ⚙️ Setup
+
+1. Install Node.js and MySQL.
+2. Run `npm install`.
+3. Create the database: `mysql -u root -p < database.sql`
+4. Copy `.env.example` to `.env.local` and fill in your values.
+5. Run `npm run dev` and open http://localhost:3000
+
+New accounts are Employees. To make an approver, an administrator runs:
+
+```sql
+UPDATE pems.users SET role = 'Supervisor' WHERE email = 'person@example.com';
+```
+
+Valid roles: `Employee`, `Supervisor`, `Property Manager`, `Security`. Log in again after a role change.
+
 ## 📸 System Screenshots
 
 ### Supervisor Dashboard

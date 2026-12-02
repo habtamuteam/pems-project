@@ -43,7 +43,7 @@ export default function PropertyManagerPage() {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`,
         },
-        body: JSON.stringify({ id, role: 'PropertyManager', decision }),
+        body: JSON.stringify({ id, decision }),
       });
       if (res.ok) {
         setActionStatus(`Request ${decision.toLowerCase()} successfully.`);

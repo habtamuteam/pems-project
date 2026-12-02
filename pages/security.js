@@ -46,7 +46,7 @@ export default function SecurityDashboard() {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`,
         },
-        body: JSON.stringify({ id, role: 'Security', decision }),
+        body: JSON.stringify({ id, decision }),
       });
 
       if (res.ok) {
