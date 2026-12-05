@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 
 export default function RegisterPage() {
-  const [form, setForm] = useState({ name: '', email: '', password: '', role: 'Employee' });
+  const [form, setForm] = useState({ name: '', email: '', password: '' });
   const [message, setMessage] = useState('');
 
   const handleChange = (e) => {
@@ -57,24 +57,13 @@ export default function RegisterPage() {
         <input
           name="password"
           type="password"
+          minLength={8}
           placeholder="Password"
           value={form.password}
           onChange={handleChange}
           required
           style={{ width: '100%', padding: 8, marginBottom: 10 }}
         />
-        <select
-          name="role"
-          value={form.role}
-          onChange={handleChange}
-          required
-          style={{ width: '100%', padding: 8, marginBottom: 10 }}
-        >
-          <option value="Employee">Employee</option>
-          <option value="Supervisor">Supervisor</option>
-          <option value="Property Manager">Property Manager</option>
-          <option value="Security">Security</option>
-        </select>
 
         <button type="submit" style={{ width: '100%', padding: 10 }}>
           Register

@@ -35,7 +35,7 @@ export default function ExitCertificate() {
 
   if (!data) return <p style={{ padding: 20 }}>Loading certificate...</p>;
 
-  const { name, department, email, items, reason, supervisorStatus, managerStatus, securityStatus } = data;
+  const { name, department, email, items, reason, supervisorStatus, propertyManagerStatus, securityStatus } = data;
 
   return (
     <div style={{ maxWidth: '800px', margin: 'auto', padding: '40px', fontFamily: 'serif', border: '1px solid #ccc' }}>
@@ -52,7 +52,7 @@ export default function ExitCertificate() {
       <hr />
 
       <p><strong>Supervisor Approval:</strong> {supervisorStatus}</p>
-      <p><strong>Property Manager Approval:</strong> {managerStatus}</p>
+      <p><strong>Property Manager Approval:</strong> {propertyManagerStatus}</p>
       <p><strong>Security Verification:</strong> {securityStatus}</p>
 
       <div style={{ marginTop: 30 }}>

@@ -46,7 +46,7 @@ export default function SupervisorDashboard() {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`,
         },
-        body: JSON.stringify({ id, role: 'Supervisor', decision }),
+        body: JSON.stringify({ id, decision }),
       });
 
       if (res.ok) {
